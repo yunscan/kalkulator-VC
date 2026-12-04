@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator V/C</title>
+</head>
+<body>
+    <h2>KALKULATOR V/C PRODUK PERTANIAN</h2>
+
+    <p>Total Penerimaan (Rp):</p>
+    <input type="number" id="penerimaan" placeholder="Masukkan penerimaan">
+
+    <p>Total Biaya Produksi (Rp):</p>
+    <input type="number" id="biaya" placeholder="Masukkan biaya">
+
+    <br><br>
+    <button onclick="hitungVC()">Hitung V/C</button>
+
+    <h3 id="hasil"></h3>
+
+    <script>
+        function hitungVC() {
+            let penerimaan = Number(document.getElementById("penerimaan").value);
+            let biaya = Number(document.getElementById("biaya").value);
+
+            if (penerimaan <= 0 || biaya <= 0) {
+                document.getElementById("hasil").innerHTML =
+                "Masukkan angka yang lebih dari nol!";
+                return;
+            }
+
+            let vc = penerimaan / biaya;
+            let keterangan = "";
+
+            if (vc > 1) {
+                keterangan = "Usaha menguntungkan";
+            } else if (vc === 1) {
+                keterangan = "Usaha berada pada titik impas";
+            } else {
+                keterangan = "Usaha belum menguntungkan";
+            }
+
+            document.getElementById("hasil").innerHTML =
+                "Nilai V/C = " + vc.toFixed(2) +
+                "<br>" + keterangan;
+        }
+    </script>
+</body>
+</html>
